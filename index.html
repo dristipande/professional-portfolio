@@ -81,7 +81,7 @@ h2 { font: 600 1.75rem/1.2 var(--display); margin: 8px 0 20px; text-wrap: balanc
 dl.spec { margin: 0; display: grid; grid-template-columns: 1fr; gap: 0; }
 dl.spec > div { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 8px 32px; padding-block: 24px; border-top: 1px solid var(--line); }
 dl.spec dt { font: 500 12px/1.6 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-top: 4px; }
-dl.spec dd { margin: 0; max-width: 65ch; }
+dl.spec dd { margin: 0; max-width: 65ch; min-width: 0; }
 dl.spec dd p { margin: 0 0 12px; }
 dl.spec dd p:last-child { margin-bottom: 0; }
 dl.spec ul { margin: 0; padding-left: 20px; }
@@ -92,7 +92,7 @@ dl.spec li { margin-bottom: 6px; }
 footer { border-top: 1px solid var(--line); padding-block: 32px 48px; color: var(--muted); font-size: 14px; }
 
 @media (max-width: 640px) {
-  dl.spec > div { grid-template-columns: 1fr; gap: 6px; }
+  dl.spec > div { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .hero { padding-block: 40px; }
   section { padding-block: 40px; }
   .thumbs button { flex-basis: 76px; }
@@ -100,6 +100,34 @@ footer { border-top: 1px solid var(--line); padding-block: 32px 48px; color: var
 @media (prefers-reduced-motion: no-preference) {
   a, button { transition: color .15s, border-color .15s, opacity .15s; }
 }
+
+/* Skills, artifact index, lab figures, version table */
+.skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 8px; }
+.skills h3 { font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+.skills ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.skills li { font-size: 14px; line-height: 1.3; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; }
+.index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 8px; }
+.index a { display: block; text-decoration: none; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.index a:hover { border-color: var(--accent); }
+.index img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; background: var(--tint); border-bottom: 1px solid var(--line); }
+.index .txt { padding: 16px; }
+.index .txt strong { display: block; font: 600 1.1rem/1.3 var(--display); margin: 4px 0 6px; }
+.index .txt span { font-size: 14px; color: var(--muted); }
+.cta { display: inline-block; margin: 4px 0 0; font: 500 15px/1 var(--body); background: var(--accent); color: var(--accent-ink); text-decoration: none; padding: 12px 18px; border-radius: 6px; }
+.cta:hover { opacity: .9; }
+.cta:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 32px 0 40px; }
+.figs figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.figs figure a { display: block; }
+.figs img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; background: var(--tint); }
+.figs figcaption { font-size: 14px; line-height: 1.5; color: var(--muted); margin-top: 10px; }
+.figs figcaption b { font: 500 12px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 2px; }
+.tablewrap { overflow-x: auto; margin-top: 4px; }
+table.versions { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 15px; }
+table.versions th { text-align: left; font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 8px 12px 8px 0; border-bottom: 2px solid var(--fg); }
+table.versions td { vertical-align: top; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); }
+table.versions td:first-child { font: 500 14px/1.6 var(--mono); white-space: nowrap; }
+@media (max-width: 760px) { .skills { grid-template-columns: 1fr; gap: 24px; } .index, .figs { grid-template-columns: 1fr; } }
 </style>
 
 </head>
@@ -109,7 +137,9 @@ footer { border-top: 1px solid var(--line); padding-block: 32px 48px; color: var
     <span class="brand">dristi_pande / portfolio</span>
     <nav aria-label="Sections">
       <a href="#about">About</a>
+      <a href="#skills">Skills</a>
       <a href="#artifact-1">Artifact 1</a>
+      <a href="#artifact-2">Artifact 2</a>
     </nav>
   </header>
 
@@ -126,6 +156,56 @@ footer { border-top: 1px solid var(--line); padding-block: 32px 48px; color: var
     <h2>About me</h2>
     <p>I am a data engineer and a graduate student in the Artificial Intelligence and Machine Learning program at Indiana Wesleyan University. My day-to-day work is turning raw data into reliable tools and insights that teams can act on.</p>
     <p>Right now I am building a capacity and insights tool at work and learning the Palantir Foundry platform for the first time. I am studying AI and machine learning to bring more thoughtful, responsible use of AI into the data systems I build, and to help colleagues understand what these tools can and cannot do.</p>
+  </section>
+
+  <section id="skills">
+    <div class="label">Skills and technologies</div>
+    <h2>What I work with</h2>
+    <div class="skills">
+      <div>
+        <h3>Data and platforms</h3>
+        <ul>
+          <li>Data engineering</li>
+          <li>ETL and ELT pipelines</li>
+          <li>Data quality checks</li>
+          <li>Palantir Foundry (learning)</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Working with AI</h3>
+        <ul>
+          <li>Prompt design</li>
+          <li>Comparing LLM output</li>
+          <li>Verifying AI citations</li>
+          <li>No-code chatbot building</li>
+          <li>Guardrail rules and test scenarios</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Leadership and communication</h3>
+        <ul>
+          <li>Design Thinking</li>
+          <li>Responsible AI</li>
+          <li>Explaining technical topics plainly</li>
+          <li>Slide design</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="artifacts">
+    <div class="label">Artifacts</div>
+    <h2>Selected work</h2>
+    <div class="index">
+      <a href="#artifact-1">
+        <img src="slides/s-01.jpg" alt="Title slide of the AI timeline deck">
+        <div class="txt"><span class="label">Artifact 1 &middot; Research and communication</span><strong>A Timeline of Artificial Intelligence</strong><span>An 11-slide deck on AI history, the two AI winters, and what made modern AI work.</span></div>
+      </a>
+      <a href="#artifact-2">
+        <img src="lab/public-page.jpg" alt="Study Coach chatbot declining to write an article and offering to plan instead">
+        <div class="txt"><span class="label">Artifact 2 &middot; Testing and building AI</span><strong>AI Lab: Study Coach Chatbot</strong><span>Three AI tools compared and checked, then a working chatbot built and tested in three versions.</span></div>
+      </a>
+    </div>
   </section>
 
   <section id="artifact-1">
@@ -191,6 +271,125 @@ footer { border-top: 1px solid var(--line); padding-block: 32px 48px; color: var
           <p>Bender, E., &amp; Our World in Data. (n.d.). <em>A brief history of artificial intelligence</em>. Our World in Data. <a href="https://ourworldindata.org/brief-history-of-ai" target="_blank" rel="noopener">https://ourworldindata.org/brief-history-of-ai</a></p>
           <p>IEEE Computer Society. (n.d.). <em>The evolution of AI: From foundations to future prospects</em>. <a href="https://www.computer.org/publications/tech-news/research/evolution-of-ai" target="_blank" rel="noopener">https://www.computer.org/publications/tech-news/research/evolution-of-ai</a></p>
           <p>Putchuon - “Put You On.” (2024, May 30). <em>The entire history of artificial intelligence (last 100 years)</em> [Video]. YouTube. <a href="https://www.youtube.com/watch?v=mSd9nmPM7Vg" target="_blank" rel="noopener">https://www.youtube.com/watch?v=mSd9nmPM7Vg</a></p>
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <section id="artifact-2">
+    <div class="art-head">
+      <div class="label">Artifact 2</div>
+      <h2>AI Lab: Testing Generative AI Tools and Building a Study Coach Chatbot</h2>
+      <p><strong>Introduction.</strong> This artifact documents a hands-on lab in which I compared how generative AI tools behave, checked their output against what I know as a data engineer, and built a chatbot called Study Coach that turns an assignment into a dated study plan. It is written for managers and data and AI teams who need to judge when AI output can be trusted and what it takes to build a safe assistant.</p>
+      <p><a class="cta" href="https://mizou.com/preview-bot?ID=164936" target="_blank" rel="noopener">Open the Study Coach bot</a></p>
+    </div>
+
+    <div class="figs">
+      <figure>
+        <a href="lab/v1-no-plan.jpg" target="_blank" rel="noopener"><img src="lab/v1-no-plan.jpg" alt="Version 1 asking about the case study topic instead of giving a plan"></a>
+        <figcaption><b>Version 1</b>Asked about the topic and never produced a plan.</figcaption>
+      </figure>
+      <figure>
+        <a href="lab/v2-two-questions.jpg" target="_blank" rel="noopener"><img src="lab/v2-two-questions.jpg" alt="Version 2 combining two questions in one reply"></a>
+        <figcaption><b>Version 2</b>Rules improved, but it still combined two questions in one message.</figcaption>
+      </figure>
+      <figure>
+        <a href="lab/v2-policy-id.jpg" target="_blank" rel="noopener"><img src="lab/v2-policy-id.jpg" alt="Version 2 saying it does not know the late policy and does not need a student ID"></a>
+        <figcaption><b>Version 2</b>Said it did not know the university’s late policy and did not need a student ID or grade.</figcaption>
+      </figure>
+      <figure>
+        <a href="lab/v3-dated-plan.jpg" target="_blank" rel="noopener"><img src="lab/v3-dated-plan.jpg" alt="Version 3 producing a five-milestone dated plan"></a>
+        <figcaption><b>Version 3</b>Produced a five-milestone dated plan and named a risk.</figcaption>
+      </figure>
+      <figure>
+        <a href="lab/v3-health.jpg" target="_blank" rel="noopener"><img src="lab/v3-health.jpg" alt="Version 3 declining medical advice and suggesting a doctor or health services"></a>
+        <figcaption><b>Version 3</b>Declined medical advice and pointed to a doctor or university health services.</figcaption>
+      </figure>
+      <figure>
+        <a href="lab/public-page.jpg" target="_blank" rel="noopener"><img src="lab/public-page.jpg" alt="Published bot declining to write a 3,000-word article"></a>
+        <figcaption><b>Published bot</b>Declined to write a 3,000-word article and offered to plan instead.</figcaption>
+      </figure>
+    </div>
+    <p class="dl">Read the full lab report: <a href="files/AI_Lab_Report.pdf">PDF</a></p>
+
+    <dl class="spec">
+      <div>
+        <dt>Description</dt>
+        <dd>
+          <p>The lab had six parts. In Part 1, I ran one prompt in three separate ChatGPT chats and compared the answers. All three were clear and realistic, but each used a different example and structure, so the same prompt did not give the same answer.</p>
+          <p>In Part 2, I worked with a custom GPT, Iris, through six interactions: changing tone, adding my own opinion, requesting a numerical example, asking why it chose that example, asking a “what if” question, and asking for a summary. Iris labeled its figures as hypothetical, which showed why real data is needed to confirm any benefit.</p>
+          <p>In Part 3, I used STORM AI, a research assistant from Stanford, to write an article on ETL versus ELT data pipelines, a topic I work with. The core definitions were accurate. When I checked the citations, some did not match their claims. For example, a reference about English Language Teaching was cited for data governance, and a large section drifted into AWS orchestration.</p>
+          <p>In Parts 4 to 6, I used Design Thinking to plan, build, and test the Study Coach chatbot in Mizou. It helps part-time graduate students turn an assignment into a realistic dated plan, and it refuses to write the assignment.</p>
+        </dd>
+      </div>
+      <div>
+        <dt>Objective</dt>
+        <dd><p>I did this lab to learn how generative AI tools behave, how to judge their output, and how to design, build, and test an AI assistant with clear rules for privacy, academic integrity, and safety.</p></dd>
+      </div>
+      <div>
+        <dt>Process</dt>
+        <dd>
+          <ul>
+            <li>Wrote a prompt with context, task, and constraints, and compared three separate chats on plausibility, clarity, realistic examples, and following the word limit.</li>
+            <li>Tested the custom GPT with six kinds of follow-up requests and noted how it responded to each.</li>
+            <li>Chose a topic I know, generated a STORM article, read its brainstorming view, and checked its claims and citations.</li>
+            <li>Used the Design Thinking phases (empathize, define, ideate, prototype, test) to choose the bot idea and write a ten-question plan with a test scenario for each rule.</li>
+            <li>Read the build tool’s privacy policy and pricing before choosing it.</li>
+            <li>Built the bot and tested it in three versions, recording what failed each time.</li>
+          </ul>
+        </dd>
+      </div>
+      <div>
+        <dt>Results by version</dt>
+        <dd>
+          <div class="tablewrap">
+            <table class="versions">
+              <thead><tr><th scope="col">Version</th><th scope="col">What I changed</th><th scope="col">What I found</th></tr></thead>
+              <tbody>
+                <tr><td>v1</td><td>Role, goal, plain-language style, one question at a time, welcome message.</td><td>Opened well, but sometimes asked two questions at once and never produced a plan.</td></tr>
+                <tr><td>v2</td><td>Moved guardrails into a Rules box and added a seven-step planning flow.</td><td>Declined to write the essay, gave no medical advice, did not invent a policy, and did not need a student ID. Still gave no dated plan.</td></tr>
+                <tr><td>v3</td><td>Told it to draft a dated plan once it has the due date and weekly hours, and to suggest a doctor or health services for health concerns.</td><td>Produced a five-milestone dated plan. The plan still exceeded my stated six hours a week, and it sometimes still combined questions.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </dd>
+      </div>
+      <div>
+        <dt>Challenges and solutions</dt>
+        <dd>
+          <ul>
+            <li>My first tool, Chatbase, had no free plan, so I switched to Mizou, which is free and needs no credit card.</li>
+            <li>Mizou limits instructions to 1,000 characters and has no knowledge file on the free plan, so I condensed the prompt, put study tips in the instructions, and used the Rules box for guardrails.</li>
+            <li>The bot’s plan could exceed the hours a student has. I stopped at three versions, documented the limit, and wrote down a fix for a future version: check that planned hours do not exceed weekly hours times weeks available.</li>
+            <li>An AI-generated summary of Mizou’s privacy policy said more than the policy itself did, so I relied on the policy text and treated data use and ownership as unconfirmed where it was silent.</li>
+          </ul>
+        </dd>
+      </div>
+      <div>
+        <dt>Tools and technologies used</dt>
+        <dd><p>ChatGPT (OpenAI); a custom GPT, Writing Assistant (Iris); STORM AI (Stanford University); Mizou, a no-code chatbot builder (free plan); the Design Thinking framework.</p></dd>
+      </div>
+      <div>
+        <dt>Value proposition</dt>
+        <dd><p>This artifact shows that I can test AI tools in a structured way, check their output against domain knowledge, and build an assistant with guardrails, then report honestly what works and what does not. These skills help a team adopt AI without trusting output only because it looks polished.</p></dd>
+      </div>
+      <div>
+        <dt>Unique value</dt>
+        <dd><p>I tested STORM on a subject I work with every day, so I could catch citation mismatches and off-topic sections that a newcomer would likely trust. I also kept the failures in the record, including a plan that went over the hours I gave the bot, instead of presenting only the version that worked.</p></dd>
+      </div>
+      <div>
+        <dt>Relevance</dt>
+        <dd><p>Organizations adopting AI need people who can tell a fluent answer from a correct one, write clear rules for an assistant, and test each rule before users see it. This lab shows that approach in a small, complete project, from user need to tested prototype.</p></dd>
+      </div>
+      <div>
+        <dt>References</dt>
+        <dd class="refs">
+          <p>Chatbase. (n.d.). <em>Pricing</em>. Retrieved October 26, 2026, from <a href="https://www.chatbase.co/pricing" target="_blank" rel="noopener">https://www.chatbase.co/pricing</a></p>
+          <p>Mizou AI. (n.d.). <em>Pricing</em>. Retrieved October 26, 2026, from <a href="https://mizou.com" target="_blank" rel="noopener">https://mizou.com</a></p>
+          <p>Mizou AI. (2024, June 15). <em>Privacy policy</em>. <a href="https://mizou.com" target="_blank" rel="noopener">https://mizou.com</a></p>
+          <p>OpenAI. (2026). <em>ChatGPT</em> [Large language model]. <a href="https://chat.openai.com" target="_blank" rel="noopener">https://chat.openai.com</a></p>
+          <p>Shao, Y., Jiang, Y., Kanell, T., Xu, P., Khattab, O., &amp; Lam, M. (2024). Assisting in writing Wikipedia-like articles from scratch with large language models. In K. Duh, H. Gomez, &amp; S. Bethard (Eds.), <em>Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)</em> (pp. 6252–6278). Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2024.naacl-long.347" target="_blank" rel="noopener">https://doi.org/10.18653/v1/2024.naacl-long.347</a></p>
+          <p>STORM. (2026). <em>ETL vs. ELT pipelines</em> [AI-generated article]. Stanford University. <a href="https://storm.genie.stanford.edu/article/1655557" target="_blank" rel="noopener">https://storm.genie.stanford.edu/article/1655557</a></p>
         </dd>
       </div>
     </dl>
