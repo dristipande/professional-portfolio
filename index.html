@@ -102,7 +102,7 @@ footer { border-top: 1px solid var(--line); padding-block: 32px 48px; color: var
 .skills h3 { font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
 .skills ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .skills li { font-size: 14px; line-height: 1.3; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; }
-.index { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 8px; }
+.index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 8px; }
 .index a { display: block; text-decoration: none; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 .index a:hover { border-color: var(--accent); }
 .index img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; background: var(--tint); border-bottom: 1px solid var(--line); }
@@ -123,8 +123,66 @@ table.versions { border-collapse: collapse; width: 100%; min-width: 560px; font-
 table.versions th { text-align: left; font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 8px 12px 8px 0; border-bottom: 2px solid var(--fg); }
 table.versions td { vertical-align: top; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); }
 table.versions td:first-child { font: 500 14px/1.6 var(--mono); white-space: nowrap; }
-@media (max-width: 900px) { .index { grid-template-columns: 1fr; } }
 @media (max-width: 760px) { .skills { grid-template-columns: 1fr; gap: 24px; } .index, .figs { grid-template-columns: 1fr; } }
+
+/* ===== Artifact 4: interactive coaching lab ===== */
+:root { --k1: #3E4A6B; --k2: #D49A1A; --k3: #A6192E; --ok: #2E7D6B; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --k1: #8FA0C8; --k2: #E3B23C; --k3: #EC7083; --ok: #5FBFA8; } }
+:root[data-theme="dark"] { --k1: #8FA0C8; --k2: #E3B23C; --k3: #EC7083; --ok: #5FBFA8; }
+.lab4 { margin: 32px 0 24px; display: grid; gap: 24px; }
+.card4 { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; min-width: 0; }
+.card4 h3 { font: 600 1.15rem/1.3 var(--display); margin: 4px 0 6px; }
+.card4 .sub { color: var(--muted); font-size: 14px; margin: 0 0 14px; max-width: 65ch; }
+.tabs4 { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.tabs4 button, .chips4 button, .tog4 button { font: 500 14px/1.2 var(--body); color: var(--fg); background: var(--tint); border: 1px solid var(--line); border-radius: 999px; padding: 9px 14px; cursor: pointer; }
+.tabs4 button[aria-selected="true"], .tog4 button[aria-pressed="true"], .chips4 button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.panel4 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+.panel4[hidden] { display: none; }
+.facts4 dt { font: 500 12px/1.6 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: 12px; }
+.facts4 dt:first-child { margin-top: 0; }
+.facts4 dd { margin: 2px 0 0; }
+.facts4 blockquote { margin: 14px 0 0; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--tint); font: italic 500 1rem/1.5 var(--display); }
+.vis4 { background: var(--tint); border: 1px solid var(--line); border-radius: 8px; padding: 14px; min-width: 0; }
+.vis4 h4 { font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.steps4 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.steps4 button { width: 100%; text-align: left; font: 500 13px/1.3 var(--body); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; cursor: pointer; }
+.steps4 button b { font: 500 11px/1 var(--mono); color: var(--muted); margin-right: 6px; }
+.steps4 button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.steps4 .split button { border-style: dashed; border-color: var(--k2); }
+.steps4 .gap button { border-style: dashed; border-color: var(--k3); }
+.steps4 .gap[hidden] { display: none; }
+.note4 { margin: 10px 0 0; font-size: 14px; min-height: 3.2em; }
+.tog4, .chips4 { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.svg4 { display: block; width: 100%; height: auto; }
+.svg4 text { fill: var(--fg); font-family: var(--body); }
+.svg4 .mut { fill: var(--muted); }
+.svg4 .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+.legend4 { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+.legend4 i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.bars4 { display: grid; gap: 10px; }
+.bar4 { display: grid; grid-template-columns: 96px minmax(0, 1fr) 28px; gap: 10px; align-items: center; font-size: 14px; }
+.bar4 .track { display: flex; gap: 2px; height: 34px; }
+.bar4 .track button { border: 0; border-radius: 4px; color: #fff; font: 600 13px/1 var(--body); cursor: pointer; padding: 0; min-width: 0; }
+.bar4 .track button[aria-pressed="true"] { outline: 2px solid var(--fg); outline-offset: 2px; }
+.bar4 .tot { font: 500 13px/1 var(--mono); color: var(--muted); text-align: right; }
+.list4 { margin: 14px 0 0; padding: 12px 14px; background: var(--tint); border-radius: 8px; font-size: 14px; min-height: 4.5em; }
+.list4 b { display: block; margin-bottom: 4px; }
+.list4 ul { margin: 0; padding-left: 18px; }
+.slider4 { width: 100%; accent-color: var(--accent); margin: 6px 0 2px; }
+.read4 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; font-size: 14px; }
+.read4 span { display: block; font: 500 12px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.read4 strong { font: 600 1.1rem/1.3 var(--display); }
+details.sum4 { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 4px 20px; margin: 0 0 40px; }
+details.sum4 summary { cursor: pointer; font: 500 15px/1.4 var(--body); padding: 14px 0; }
+details.sum4 .body { padding-bottom: 16px; font-size: 15px; }
+details.sum4 .body p { margin: 0 0 10px; max-width: 65ch; }
+.cap4 { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+@media (max-width: 760px) {
+  .panel4 { grid-template-columns: minmax(0, 1fr); }
+  .steps4 { grid-template-columns: minmax(0, 1fr); }
+  .bar4 { grid-template-columns: 64px minmax(0, 1fr) 22px; gap: 8px; }
+  .card4 { padding: 16px; }
+}
 </style>
 
 </head><body>
@@ -137,6 +195,7 @@ table.versions td:first-child { font: 500 14px/1.6 var(--mono); white-space: now
       <a href="#artifact-1">Artifact 1</a>
       <a href="#artifact-2">Artifact 2</a>
       <a href="#artifact-3">Artifact 3</a>
+      <a href="#artifact-4">Artifact 4</a>
     </nav>
   </header>
 
@@ -177,6 +236,7 @@ table.versions td:first-child { font: 500 14px/1.6 var(--mono); white-space: now
           <li>No-code chatbot building</li>
           <li>Guardrail rules and test scenarios</li>
           <li>Choosing machine learning or deep learning</li>
+          <li>Data quality, bias, and privacy reasoning</li>
         </ul>
       </div>
       <div>
@@ -206,6 +266,10 @@ table.versions td:first-child { font: 500 14px/1.6 var(--mono); white-space: now
       <a href="#artifact-3">
         <img src="slides3/s-09.jpg" alt="Slide showing how a convolutional neural network moves from pixels to species labels">
         <div class="txt"><span class="label">Artifact 3 &middot; Machine learning fundamentals</span><strong>Machine Learning vs. Deep Learning</strong><span>A 15-slide deck comparing two methods through house-price prediction and marine-animal recognition.</span></div>
+      </a>
+      <a href="#artifact-4">
+        <img src="slides4/preview.jpg" alt="Interactive chart showing where each idea in the coaching session came from">
+        <div class="txt"><span class="label">Artifact 4 &middot; Data challenges</span><strong>Data Challenge Scenarios: An Interactive Review</strong><span>Three coached scenarios on data quality, bias, and privacy, rebuilt as interactive visuals and charts.</span></div>
       </a>
     </div>
   </section>
@@ -463,6 +527,182 @@ table.versions td:first-child { font: 500 14px/1.6 var(--mono); white-space: now
         </dd>
       </div>
     </dl>
+  </section>
+
+  <section id="artifact-4">
+    <div class="art-head">
+      <div class="label">Artifact 4</div>
+      <h2>Data Challenge Scenarios: Reasoning Through Data Quality, Bias, and Privacy with an AI Coach</h2>
+      <p><strong>Introduction.</strong> This artifact documents a coached practice session in which I worked through three realistic machine-learning data challenges: cleaning a messy review dataset, scaling a résumé-screening model to a new country, and sharing sensitive hospital data between two organizations. It is written for managers and data teams who need to see how a practitioner reasons about data problems that appear after a model already looks accurate. Everything on this page is interactive, so you can open each scenario, toggle safeguards, and see which ideas came from me and which came from the coach.</p>
+    </div>
+
+    <div class="lab4">
+      <div class="card4">
+        <div class="label">Explore the session</div>
+        <h3>Three scenarios, one lifecycle</h3>
+        <p class="sub">Choose a scenario to see my decision, the coach’s probing question, how my thinking developed, and a visual of the idea. The session used the nickname “Moon.”</p>
+        <div class="tabs4" role="tablist" aria-label="Scenarios">
+          <button type="button" role="tab" id="tab4-1" aria-controls="pan4-1" aria-selected="true">1 &middot; Data quality</button>
+          <button type="button" role="tab" id="tab4-2" aria-controls="pan4-2" aria-selected="false" tabindex="-1">2 &middot; Bias and scaling</button>
+          <button type="button" role="tab" id="tab4-3" aria-controls="pan4-3" aria-selected="false" tabindex="-1">3 &middot; Privacy and governance</button>
+        </div>
+
+        <div class="panel4" id="pan4-1" role="tabpanel" aria-labelledby="tab4-1">
+          <dl class="facts4">
+            <dt>Situation</dt><dd>ReviewPulse wants to train a sentiment model on 800,000 public reviews that include duplicates, missing fields, mixed languages, emoji-only posts, likely bot spam, and labels partly derived from star ratings.</dd>
+            <dt>My decision</dt><dd>A ten-step workflow, ordered so duplicates and label problems are handled before the train, validation, and test split.</dd>
+            <dt>The probe</dt><dd>How would I know cleaning made the data better rather than quietly changing who the model serves?</dd>
+            <dt>How it developed</dt><dd>I added before-and-after checks of language mix, sentiment balance, group representation, and per-group model performance.</dd>
+            <dt>What the coach added</dt><dd>Score the model on a human-labeled sample of the records I excluded, and fit any cleaning rules on training data only.</dd>
+            <blockquote>“Data cleaning isn’t cosmetic tidying. It defines what the model gets to learn, whose language counts as valid, and whether the final evaluation can be trusted.”</blockquote>
+          </dl>
+          <div class="vis4">
+            <h4>My cleaning workflow (tap a step)</h4>
+            <ol class="steps4" id="steps4">
+              <li><button type="button" aria-pressed="true" data-n="Inspect missing values, duplicates, language mix, formats, and unusual patterns.">  <b>01</b>Profile the data</button></li>
+              <li><button type="button" aria-pressed="false" data-n="Remove exact and near-duplicate reviews to stop repetition and leakage.">  <b>02</b>Remove duplicates</button></li>
+              <li><button type="button" aria-pressed="false" data-n="Drop reviews missing essential fields; keep ones missing only optional fields.">  <b>03</b>Handle missing values</button></li>
+              <li><button type="button" aria-pressed="false" data-n="Strip HTML and stray whitespace, but keep punctuation, emojis, and negations that carry sentiment.">  <b>04</b>Clean the text</button></li>
+              <li><button type="button" aria-pressed="false" data-n="Detect each review’s language, then decide between a multilingual model and English-only.">  <b>05</b>Handle languages</button></li>
+              <li><button type="button" aria-pressed="false" data-n="Keep meaningful emoji-only reviews and test whether they give useful sentiment signal.">  <b>06</b>Handle emojis</button></li>
+              <li><button type="button" aria-pressed="false" data-n="Look for repeated text, unusual posting patterns, and automated detection signals.">  <b>07</b>Detect spam and bots</button></li>
+              <li><button type="button" aria-pressed="false" data-n="Check whether star ratings match the review text and review questionable labels by hand.">  <b>08</b>Validate labels</button></li>
+              <li class="split"><button type="button" aria-pressed="false" data-n="Split into train, validation, and test sets, keeping duplicates on one side only. Everything above happens first so the test set stays honest.">  <b>09</b>Split the data</button></li>
+              <li><button type="button" aria-pressed="false" data-n="Confirm the cleaned set is consistent, balanced, and suitable for training.">  <b>10</b>Final quality check</button></li>
+              <li class="gap" id="gap4" hidden><button type="button" aria-pressed="false" data-n="Added by the coach: a model scored only on surviving data can hide failures on the non-English, emoji-heavy, or oddly formatted reviews that were removed.">  <b>+</b>Score excluded records</button></li>
+            </ol>
+            <p class="note4" id="note4" aria-live="polite">Inspect missing values, duplicates, language mix, formats, and unusual patterns.</p>
+            <div class="chips4"><button type="button" id="gapbtn4" aria-pressed="false">Show the gap the coach added</button></div>
+          </div>
+        </div>
+
+        <div class="panel4" id="pan4-2" role="tabpanel" aria-labelledby="tab4-2" hidden>
+          <dl class="facts4">
+            <dt>Situation</dt><dd>TalentBridge trained a résumé-screening model on ten years of one company’s hiring decisions. It scores well on held-out history. The company now wants to use it in a new country at ten times the volume.</dd>
+            <dt>My decision</dt><dd>Do not approve large-scale use yet. Require local résumé testing, subgroup comparisons, a pilot, and human oversight.</dd>
+            <dt>The probe</dt><dd>What does the label “was hired in the past” actually measure?</dd>
+            <dt>How it developed</dt><dd>I recognized that “hired” records a past decision, not job success, so a model can look accurate by copying old preferences. I proposed job-related performance measures instead.</dd>
+            <dt>What the coach added</dt><dd>Performance data exists only for people who were hired, so even that label is filtered. Compare which errors each group faces, and remember that proxies can stand in for removed attributes.</dd>
+            <blockquote>“A model doesn’t get a universal passport because it did well on yesterday’s data.”</blockquote>
+          </dl>
+          <div class="vis4">
+            <h4>Which applicants does each label see?</h4>
+            <div class="tog4" role="group" aria-label="Choose a label">
+              <button type="button" id="lab4a" aria-pressed="true">Label: hired in the past</button>
+              <button type="button" id="lab4b" aria-pressed="false">Label: job performance</button>
+            </div>
+            <svg class="svg4" id="dots4" viewBox="0 0 320 130" role="img" aria-label="Twenty applicants, six of whom were hired"></svg>
+            <p class="note4" id="dnote4" aria-live="polite"></p>
+            <p class="cap4">Illustrative: 20 imaginary applicants, not data from the exercise.</p>
+          </div>
+        </div>
+
+        <div class="panel4" id="pan4-3" role="tabpanel" aria-labelledby="tab4-3" hidden>
+          <dl class="facts4">
+            <dt>Situation</dt><dd>Two hospitals want to improve a diagnostic model together. Their records are sensitive, their coding practices differ, and neither wants to hand over raw records.</dd>
+            <dt>My decision</dt><dd>Federated learning, with standardized coding, encryption, access controls, differential privacy, governance agreements, audits, and human review of diagnoses.</dd>
+            <dt>The probe</dt><dd>Are the two datasets actually compatible, and could pooling them make the model worse?</dd>
+            <dt>How it developed</dt><dd>I recognized that differing patient populations, equipment, and conflicting labels can make pooled training worse, which is why each site should be tested separately.</dd>
+            <dt>What the coach added</dt><dd>Name the threat model: a compromised hospital or a poisoned update needs different safeguards than an outside attacker.</dd>
+            <blockquote>“Sensitive-data collaboration isn’t solved by choosing one impressive technique.”</blockquote>
+          </dl>
+          <div class="vis4">
+            <h4>Stack the safeguards</h4>
+            <div class="chips4" id="chips4" role="group" aria-label="Safeguards">
+              <button type="button" data-k="enc" aria-pressed="false">Encryption</button>
+              <button type="button" data-k="acc" aria-pressed="false">Access limits</button>
+              <button type="button" data-k="dp" aria-pressed="false">Differential privacy</button>
+              <button type="button" data-k="gov" aria-pressed="false">Governance</button>
+              <button type="button" data-k="aud" aria-pressed="false">Audits</button>
+            </div>
+            <svg class="svg4" id="fed4" viewBox="0 0 340 200" role="img" aria-label="Two hospitals train locally and send model updates to a shared model"></svg>
+            <p class="note4" id="fnote4" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card4">
+        <div class="label">Reflection on my own reasoning</div>
+        <h3>Where each idea came from</h3>
+        <p class="sub">My own reading of the transcript: ideas in my first answer, ideas I added after a probing question, and ideas the coach supplied. Tap a segment to see the ideas.</p>
+        <div class="legend4"><span><i style="background:var(--k1)"></i>In my first answer</span><span><i style="background:var(--k2)"></i>After a probing question</span><span><i style="background:var(--k3)"></i>Added by the coach</span></div>
+        <div class="bars4" id="bars4"></div>
+        <div class="list4" id="list4" aria-live="polite">Select a segment to list its ideas.</div>
+        <p class="cap4">This is not a score from the coach. The coach also noted that most of my submitted answers looked drafted with another AI tool, so only my closing reflection was clearly in my own words. I include that here because it is part of what I learned: the practice only works when the reasoning is mine.</p>
+      </div>
+
+      <div class="card4">
+        <div class="label">Concept check</div>
+        <h3>The privacy and usefulness tradeoff</h3>
+        <p class="sub">Drag the slider to add more privacy noise, the idea behind differential privacy. Protection rises, but the model has less signal to learn from.</p>
+        <label for="sl4" class="label">Privacy noise added</label>
+        <input id="sl4" class="slider4" type="range" min="0" max="100" value="30" aria-describedby="sr4">
+        <div class="legend4"><span><i style="background:var(--k1)"></i>Privacy protection</span><span><i style="background:var(--k3)"></i>Model usefulness</span></div>
+        <svg class="svg4" id="curve4" viewBox="0 0 340 180" role="img" aria-label="Two curves: privacy protection rises and model usefulness falls as noise increases"></svg>
+        <div class="read4" id="sr4" aria-live="polite"><div><span>Privacy protection</span><strong id="rp4"></strong></div><div><span>Model usefulness</span><strong id="ru4"></strong></div></div>
+        <p class="cap4">Conceptual illustration of the tradeoff, not measured data. Real results depend on the data, the model, and the privacy settings, and the effect is often worst for small groups and rare conditions.</p>
+      </div>
+    </div>
+
+    <details class="sum4">
+      <summary>Read the coach’s AI-generated summary of the session</summary>
+      <div class="body">
+        <p><strong>Data Challenge Scenarios — AI-Generated Practice Summary for Moon</strong></p>
+        <p><strong>Scenario 1.</strong> Moon submitted a ten-step workflow: profile, dedupe, handle missing fields, standardize text, address language, preserve emojis, detect spam, audit labels, split, run a final check. The key justification was ordering: deduplicating before splitting prevents leakage. Moon proposed comparing language, sentiment, and group representation before and after cleaning.</p>
+        <p><strong>Scenario 2.</strong> Moon identified historical bias and distribution shift, and required local résumé testing, subgroup comparisons, a pilot, and human oversight. After a probe, Moon explained that “hired in the past” is not the same as job performance.</p>
+        <p><strong>Scenario 3.</strong> Moon proposed federated learning with encryption, access controls, differential privacy, governance agreements, and audits, and noted that model updates can still leak information. After a probe, Moon listed ways pooling could hurt: differing populations, equipment, and conflicting labels.</p>
+        <p><strong>Area to keep developing.</strong> Threat modeling, and selection bias in outcome labels. Both came up only after the coach’s prompts.</p>
+        <p><strong>Practical next step.</strong> Sketch a threat model for the hospital collaboration: who the attackers might be, and what each could do.</p>
+        <p><em>This AI-generated summary documents Moon’s practice conversation. It is not an independent instructor grade. Most submitted answers appear to have been drafted with another AI tool, so only the final reflection is clearly Moon’s own wording.</em></p>
+      </div>
+    </details>
+
+    <dl class="spec">
+      <div>
+        <dt>Description</dt>
+        <dd>
+          <p>The artifact covers a 20–25 minute session with an AI coach that presents fictional data challenges and asks follow-up questions instead of giving answers. In each scenario I proposed an approach, gave reasons, and then responded to a probing question.</p>
+          <p>The page above turns that conversation into visuals: a cleaning workflow, a label-selection diagram, a stackable set of privacy safeguards, a chart of where each idea came from, and a privacy tradeoff slider. A summary generated by the coach is included so the evidence is visible, with its caveat left intact.</p>
+        </dd>
+      </div>
+      <div>
+        <dt>Objective</dt>
+        <dd><p>I did this activity to practice defending data decisions under questioning: why a step comes in a certain order, what a metric hides, and what risk remains after a safeguard is added.</p></dd>
+      </div>
+      <div>
+        <dt>Process</dt>
+        <dd>
+          <ul>
+            <li>Worked through the three scenarios in order with the coach, one decision and one probe at a time.</li>
+            <li>Reviewed the coach’s feedback and marked which ideas I raised first, which came after a probe, and which the coach supplied.</li>
+            <li>Identified my weakest areas: threat modeling and selection bias in outcome labels.</li>
+            <li>Rebuilt the conversation as interactive visuals so the reasoning can be explored instead of read as a transcript.</li>
+          </ul>
+        </dd>
+      </div>
+      <div>
+        <dt>Tools and technologies used</dt>
+        <dd><p>An AI coaching prompt (Data Challenge Scenarios Coach) for the practice session; Claude, an AI assistant, for building this interactive page from the transcript, with content checked against the conversation. The page uses plain HTML, CSS, and JavaScript with inline SVG charts.</p></dd>
+      </div>
+      <div>
+        <dt>Value proposition</dt>
+        <dd><p>This artifact shows that I can reason about the data problems that sit behind a model’s accuracy number: leakage, unreliable labels, unrepresentative data, and privacy tradeoffs. It also shows that I can audit my own thinking honestly, including where I needed help.</p></dd>
+      </div>
+      <div>
+        <dt>Unique value</dt>
+        <dd><p>As a data engineer, I think about pipelines and data lineage first. That shaped my workflow in Scenario 1, where I put deduplication and label checks ahead of the split, and it is the lens I plan to bring to the threat modeling I still need to practice.</p></dd>
+      </div>
+      <div>
+        <dt>Relevance</dt>
+        <dd><p>Teams often scale a model because it performed well on familiar test data. The scenarios show why leaders should ask what the labels really measure, who is missing from the data, and what could leak when organizations share sensitive records, before approving deployment.</p></dd>
+      </div>
+      <div>
+        <dt>References</dt>
+        <dd class="refs">
+          <p>Data Challenge Scenarios Coach. (2026). <em>Data challenge scenarios: Practice conversation with an AI coach</em> [AI-guided course activity].</p>
+        </dd>
+      </div>
+    </dl>
     <p class="later">More artifacts will be added here as I complete the program.</p>
   </section>
 
@@ -509,6 +749,199 @@ table.versions td:first-child { font: 500 14px/1.6 var(--mono); white-space: now
     'Why deep learning is less suitable here', 'Case 2: recognizing marine animals', 'Inside a CNN: from pixels to species',
     'Why deep learning fits marine images', 'Why traditional ML is not the best fit here', 'Side by side',
     'A quick way to choose', 'No clear winner: match the method to the problem', 'References' ] });
+})();
+</script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(name, attrs, parent, text) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  if (!$('artifact-4')) return;
+
+  /* Tabs */
+  var tabs = [1, 2, 3].map(function (n) { return $('tab4-' + n); });
+  function selectTab(k) {
+    tabs.forEach(function (t, j) {
+      var on = j === k;
+      t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1;
+      $('pan4-' + (j + 1)).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, j) {
+    t.addEventListener('click', function () { selectTab(j); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        var k = (j + (e.key === 'ArrowRight' ? 1 : 2)) % 3; selectTab(k); tabs[k].focus(); e.preventDefault();
+      }
+    });
+  });
+
+  /* Scenario 1: workflow */
+  var stepBtns = Array.prototype.slice.call(document.querySelectorAll('#steps4 button'));
+  stepBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      stepBtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      $('note4').textContent = b.getAttribute('data-n');
+    });
+  });
+  $('gapbtn4').addEventListener('click', function () {
+    var on = this.getAttribute('aria-pressed') !== 'true';
+    this.setAttribute('aria-pressed', on ? 'true' : 'false');
+    this.textContent = on ? 'Hide the gap the coach added' : 'Show the gap the coach added';
+    $('gap4').hidden = !on;
+    if (on) { var gb = $('gap4').querySelector('button'); gb.click(); }
+  });
+
+  /* Scenario 2: label dots */
+  var hired = [1, 4, 5, 9, 12, 15], dots = [], mode = 'a';
+  var dsvg = $('dots4');
+  for (var i = 0; i < 20; i++) {
+    var cx = 22 + (i % 10) * 30, cy = i < 10 ? 34 : 78;
+    var g = el('g', {}, dsvg);
+    var c = el('circle', { cx: cx, cy: cy, r: 11, 'stroke-width': 2 }, g);
+    var q = el('text', { x: cx, y: cy + 5, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 600 }, g, '');
+    dots.push({ c: c, q: q, h: hired.indexOf(i) > -1 });
+  }
+  el('text', { x: 10, y: 118, 'font-size': 11, class: 'mut' }, dsvg, 'Filled = hired. Empty = rejected.');
+  function drawDots() {
+    dots.forEach(function (d) {
+      if (mode === 'a') {
+        d.c.setAttribute('fill', d.h ? 'var(--k3)' : 'none'); d.c.setAttribute('stroke', d.h ? 'var(--k3)' : 'var(--k1)');
+        d.c.removeAttribute('stroke-dasharray'); d.q.textContent = '';
+      } else {
+        d.c.setAttribute('fill', d.h ? 'var(--k1)' : 'none'); d.c.setAttribute('stroke', d.h ? 'var(--k1)' : 'var(--muted)');
+        if (d.h) d.c.removeAttribute('stroke-dasharray'); else d.c.setAttribute('stroke-dasharray', '3 3');
+        d.q.textContent = d.h ? '' : '?'; d.q.setAttribute('class', 'mut');
+      }
+    });
+    $('dnote4').textContent = mode === 'a'
+      ? 'The model learns to reproduce who was hired. If past decisions were biased, accuracy on history rewards copying that bias.'
+      : 'Better target, but only hired people have performance records. Rejected applicants (?) never got to show how they would do, so the label is still filtered.';
+  }
+  function setMode(m) {
+    mode = m; $('lab4a').setAttribute('aria-pressed', m === 'a' ? 'true' : 'false'); $('lab4b').setAttribute('aria-pressed', m === 'b' ? 'true' : 'false'); drawDots();
+  }
+  $('lab4a').addEventListener('click', function () { setMode('a'); });
+  $('lab4b').addEventListener('click', function () { setMode('b'); });
+  drawDots();
+
+  /* Scenario 3: federated diagram */
+  var f = $('fed4');
+  var defs = el('defs', {}, f), mk = el('marker', { id: 'ar4', viewBox: '0 0 8 8', refX: 7, refY: 4, markerWidth: 6, markerHeight: 6, orient: 'auto-start-reverse' }, defs);
+  el('path', { d: 'M0 0L8 4L0 8z', fill: 'var(--muted)' }, mk);
+  function host(x, name) {
+    el('rect', { x: x, y: 70, width: 100, height: 56, rx: 8, class: 'box' }, f);
+    el('text', { x: x + 50, y: 94, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600 }, f, name);
+    el('text', { x: x + 50, y: 112, 'text-anchor': 'middle', 'font-size': 11, class: 'mut' }, f, 'records stay here');
+  }
+  host(8, 'Riverbend'); host(232, 'Lakeside');
+  el('rect', { x: 120, y: 8, width: 100, height: 46, rx: 8, class: 'box' }, f);
+  el('text', { x: 170, y: 28, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600 }, f, 'Shared model');
+  el('text', { x: 170, y: 44, 'text-anchor': 'middle', 'font-size': 11, class: 'mut' }, f, 'combined updates');
+  el('line', { x1: 58, y1: 68, x2: 128, y2: 52, stroke: 'var(--muted)', 'stroke-width': 1.5, 'marker-end': 'url(#ar4)' }, f);
+  el('line', { x1: 282, y1: 68, x2: 212, y2: 52, stroke: 'var(--muted)', 'stroke-width': 1.5, 'marker-end': 'url(#ar4)' }, f);
+  el('text', { x: 78, y: 52, 'font-size': 11, class: 'mut' }, f, 'updates');
+  el('text', { x: 236, y: 52, 'font-size': 11, class: 'mut' }, f, 'updates');
+  var S = {
+    enc: { l: 'Encrypted', c: 'Updates are protected in transit and at rest.', o: 'Does not help if a participant is compromised.' },
+    acc: { l: 'Access limits', c: 'Only approved people and systems reach the training environment, and access is logged.', o: 'Does not stop inference from the shared model itself.' },
+    dp: { l: 'DP noise', c: 'Noise makes it harder to infer facts about any one patient.', o: 'Stronger privacy can reduce accuracy, especially for rare conditions.' },
+    gov: { l: 'Governance', c: 'Agreed purpose, ownership, accountability, and deletion rules.', o: 'Rules only work if people enforce them.' },
+    aud: { l: 'Audits', c: 'Regular audits and monitoring can catch leaks and misuse.', o: 'Audits find problems after the fact.' }
+  };
+  var order = ['enc', 'acc', 'dp', 'gov', 'aud'], on = {}, badge = {};
+  order.forEach(function (k, j) {
+    var x = 8 + (j % 3) * 112, y = 142 + Math.floor(j / 3) * 28;
+    var g = el('g', { opacity: 0.22 }, f);
+    el('rect', { x: x, y: y, width: 104, height: 22, rx: 11, fill: 'var(--ok)' }, g);
+    el('text', { x: x + 52, y: y + 15, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 600, fill: '#fff', style: 'fill:#fff' }, g, S[k].l);
+    badge[k] = g;
+  });
+  function drawFed() {
+    var n = 0, html = '';
+    order.forEach(function (k) { if (on[k]) { n++; html += '<li><b>' + S[k].l + ':</b> ' + S[k].c + ' <em>Still open:</em> ' + S[k].o + '</li>'; } });
+    order.forEach(function (k) { badge[k].setAttribute('opacity', on[k] ? 1 : 0.22); });
+    var p = $('fnote4');
+    p.innerHTML = '<b>' + n + ' of 5 layers on.</b> ' + (n === 0
+      ? 'Federated learning alone keeps raw records local, but updates and the final model can still leak information.'
+      : 'Each layer covers one risk and leaves another open.') + (n ? '<ul>' + html + '</ul>' : '');
+    p.querySelectorAll('ul').forEach(function (u) { u.style.margin = '6px 0 0'; u.style.paddingLeft = '18px'; });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#chips4 button'), function (b) {
+    b.addEventListener('click', function () {
+      var k = b.getAttribute('data-k'); on[k] = !on[k]; b.setAttribute('aria-pressed', on[k] ? 'true' : 'false'); drawFed();
+    });
+  });
+  drawFed();
+
+  /* Chart: where ideas came from */
+  var DATA = [
+    { name: 'Scenario 1', a: ['Deduplicate before splitting to prevent leakage', 'Keep emojis and negations', 'Check star-rating labels against the text'],
+      b: ['Compare language, sentiment, and group representation before and after cleaning', 'Check model performance across languages and groups', 'Sample-check labels before and after cleaning'],
+      c: ['Score on a human-labeled sample of excluded records', 'Fit cleaning rules on the training split only'] },
+    { name: 'Scenario 2', a: ['Historical hiring bias', 'Distribution shift to the new country', 'Test on local résumés and run a pilot', 'Keep human oversight'],
+      b: ['“Hired” is not the same as job performance', 'Use job-related performance measures'],
+      c: ['Performance labels exist only for hired people', 'Compare which errors each group faces, not just accuracy', 'Proxy variables can replace removed attributes'] },
+    { name: 'Scenario 3', a: ['Federated learning keeps raw records local', 'Standardize codes and formats', 'Encryption, access controls, differential privacy', 'Governance agreements', 'Security audits and monitoring', 'Model updates can still leak information', 'Human review of diagnoses', 'Evaluate on both hospitals’ data'],
+      b: ['Pooling can hurt: different populations, equipment, and conflicting labels'],
+      c: ['Name the threat model: who the attacker is'] }
+  ];
+  var types = [['a', 'In my first answer', 'var(--k1)'], ['b', 'After a probing question', 'var(--k2)'], ['c', 'Added by the coach', 'var(--k3)']];
+  var bars = $('bars4'), segs = [];
+  DATA.forEach(function (d) {
+    var row = document.createElement('div'); row.className = 'bar4';
+    var lab = document.createElement('div'); lab.textContent = d.name; row.appendChild(lab);
+    var tr = document.createElement('div'); tr.className = 'track'; row.appendChild(tr);
+    var tot = 0;
+    types.forEach(function (t) {
+      var items = d[t[0]]; tot += items.length;
+      var b = document.createElement('button'); b.type = 'button';
+      b.style.flex = items.length + ' 0 0'; b.style.background = t[2];
+      if (t[0] === 'b') b.style.color = '#1F2430';
+      b.textContent = items.length;
+      b.setAttribute('aria-pressed', 'false');
+      b.setAttribute('aria-label', d.name + ', ' + t[1] + ': ' + items.length + ' ideas');
+      b.style.width = (items.length / 10 * 100) + '%';
+      b.addEventListener('click', function () {
+        segs.forEach(function (s) { s.setAttribute('aria-pressed', s === b ? 'true' : 'false'); });
+        var h = '<b>' + d.name + ' &middot; ' + t[1] + '</b><ul>' + items.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+        $('list4').innerHTML = h;
+      });
+      segs.push(b); tr.appendChild(b);
+    });
+    tr.style.width = (tot / 10 * 100) + '%';
+    var tt = document.createElement('div'); tt.className = 'tot'; tt.textContent = tot; row.appendChild(tt);
+    bars.appendChild(row);
+  });
+
+  /* Slider: privacy vs usefulness */
+  var cv = $('curve4'), L = 36, R = 330, T = 12, B = 150, W = R - L, H = B - T;
+  el('line', { x1: L, y1: B, x2: R, y2: B, stroke: 'var(--muted)', 'stroke-width': 1.5 }, cv);
+  el('line', { x1: L, y1: T, x2: L, y2: B, stroke: 'var(--muted)', 'stroke-width': 1.5 }, cv);
+  el('text', { x: (L + R) / 2, y: 172, 'text-anchor': 'middle', 'font-size': 11, class: 'mut' }, cv, 'More privacy noise →');
+  el('text', { x: 10, y: 84, 'font-size': 11, class: 'mut', transform: 'rotate(-90 10 84)', 'text-anchor': 'middle' }, cv, 'Level');
+  function prot(x) { return Math.pow(x, 0.55); }
+  function util(x) { return 1 - Math.pow(x, 1.6); }
+  function path(fn) { var s = ''; for (var i = 0; i <= 50; i++) { var x = i / 50; s += (i ? 'L' : 'M') + (L + x * W).toFixed(1) + ' ' + (B - fn(x) * H).toFixed(1); } return s; }
+  el('path', { d: path(prot), fill: 'none', stroke: 'var(--k1)', 'stroke-width': 2.5 }, cv);
+  el('path', { d: path(util), fill: 'none', stroke: 'var(--k3)', 'stroke-width': 2.5 }, cv);
+  var mkL = el('line', { y1: T, y2: B, stroke: 'var(--fg)', 'stroke-width': 1, 'stroke-dasharray': '4 3' }, cv);
+  var d1 = el('circle', { r: 5, fill: 'var(--k1)' }, cv), d2 = el('circle', { r: 5, fill: 'var(--k3)' }, cv);
+  function lvl(v) { return v < 0.34 ? 'Low' : v < 0.67 ? 'Medium' : 'High'; }
+  function upd() {
+    var x = $('sl4').value / 100, px = L + x * W;
+    mkL.setAttribute('x1', px); mkL.setAttribute('x2', px);
+    d1.setAttribute('cx', px); d1.setAttribute('cy', B - prot(x) * H);
+    d2.setAttribute('cx', px); d2.setAttribute('cy', B - util(x) * H);
+    $('rp4').textContent = lvl(prot(x)); $('ru4').textContent = lvl(util(x));
+  }
+  $('sl4').addEventListener('input', upd); upd();
 })();
 </script>
 
